@@ -2,6 +2,7 @@ import calendar
 import html
 import json
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from urllib.parse import quote
@@ -16,6 +17,7 @@ JST = timezone(timedelta(hours=9))
 TOPIC_KEYWORDS = ["マイナポータル", "マイナアプリ"]
 TOPIC_DAYS = 3       # 何日前までの記事を拾うか
 TOPIC_VISIBLE = 8    # これより多い分は折りたたむ
+RETRY_WAIT = 20      # 回数制限（429）で断られたときに待つ秒数
 DIGITAL_AGENCY = {"name": "デジタル庁", "url": "https://www.digital.go.jp/rss/news.xml"}
 
 # 画面に出す情報源の名前
@@ -70,6 +72,9 @@ failed = []
 def read_feed(name, url):
     try:
         feed = feedparser.parse(url)
+        if feed.get("status") == 429:
+            time.sleep(RETRY_WAIT)
+            feed = feedparser.parse(url)
     except Exception as e:
         print(f"取得失敗 {name}: {e}")
         failed.append(name)
@@ -187,12 +192,13 @@ for src in rss_sources:
         if mentions_topic(item):
             topic_candidates.append(item)
 
-for word in TOPIC_KEYWORDS:
-    name = f"Googleニュース（{word}）"
-    query = quote(f'"{word}" when:{TOPIC_DAYS}d')
-    url = f"https://news.google.com/rss/search?q={query}&hl=ja&gl=JP&ceid=JP:ja"
-    for entry in read_feed(name, url):
-        topic_candidates.append(make_item(entry, {"name": name}, from_search=True))
+# 回数制限を避けるため、言葉はまとめて1回で検索する
+name = "Googleニュース"
+words = " OR ".join(f'"{word}"' for word in TOPIC_KEYWORDS)
+query = quote(f"{words} when:{TOPIC_DAYS}d")
+url = f"https://news.google.com/rss/search?q={query}&hl=ja&gl=JP&ceid=JP:ja"
+for entry in read_feed(name, url):
+    topic_candidates.append(make_item(entry, {"name": name}, from_search=True))
 
 # 重要トピックは言い回しが似ていても残し、同じ見出し・同じURLだけをまとめる
 topics = []
