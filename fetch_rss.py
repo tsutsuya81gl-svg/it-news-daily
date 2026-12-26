@@ -3,6 +3,8 @@ import html
 import json
 import re
 import time
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from urllib.parse import quote
@@ -59,6 +61,29 @@ def lead_text(entry):
     return plain_text(summary or content)
 
 
+def parse_descriptions(xml_bytes):
+    """RSSの各記事の <description> を {URL: 本文} で返す"""
+    result = {}
+    for item in ET.fromstring(xml_bytes).iter("item"):
+        link = (item.findtext("link") or "").strip()
+        description = item.findtext("description")
+        if link and description:
+            result[link] = description
+    return result
+
+
+def read_descriptions(url):
+    # Google公式ブログは画像の説明（media:description）が概要として読まれるため、
+    # 本来の <description> を直接読む
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "it-news-daily"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return parse_descriptions(response.read())
+    except Exception as e:
+        print(f"概要の取得失敗 {url}: {e}")
+        return {}
+
+
 def entry_time(entry):
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
@@ -85,11 +110,12 @@ def read_feed(name, url):
     return feed.entries
 
 
-def make_item(entry, src, from_search=False):
+def make_item(entry, src, from_search=False, descriptions=None):
     title = plain_text(entry.get("title", ""))
     source = src["name"]
     if src.get("translate", False):
-        summary = lead_text(entry)
+        description = (descriptions or {}).get(entry.get("link", ""))
+        summary = plain_text(description) if description else lead_text(entry)
     else:
         summary = entry.get("summary") or entry.get("description") or ""
         if not summary and entry.get("content"):
@@ -186,8 +212,9 @@ for entry in read_feed(DIGITAL_AGENCY["name"], DIGITAL_AGENCY["url"]):
 
 # RSS取得
 for src in rss_sources:
+    descriptions = read_descriptions(src["url"]) if src.get("translate") else {}
     for entry in read_feed(src["name"], src["url"]):
-        item = make_item(entry, src)
+        item = make_item(entry, src, descriptions=descriptions)
         items.append(item)
         if mentions_topic(item):
             topic_candidates.append(item)
