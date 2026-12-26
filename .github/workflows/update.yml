@@ -2,7 +2,8 @@ name: Update IT News
 
 on:
   schedule:
-    - cron: "0 22 * * *"  # 日本時間 7:00（UTC 22:00）
+    # 定時実行は数時間遅れることがあるため、日本時間3:17に開始して朝9時に間に合わせる
+    - cron: "17 18 * * *"
   workflow_dispatch:
 
 jobs:
@@ -20,15 +21,22 @@ jobs:
 
     - name: Install dependencies
       run: |
-        pip install feedparser googletrans==4.0.0rc1
+        pip install feedparser googletrans==4.0.0rc1 requests
 
     - name: Run script
+      id: news
       run: python fetch_rss.py
 
+    - name: iDeCoプラス・日本版DBSのページ作成
+      run: python topic_fetch.py
+
     - name: Commit and push
+      # 追加ページの作成に失敗しても、毎朝のニュースは保存する
+      if: ${{ !cancelled() && steps.news.outcome == 'success' }}
       run: |
         git config user.name "github-actions"
         git config user.email "github-actions@github.com"
         git add index.html
+        if [ -f topics.html ]; then git add topics.html; fi
         git commit -m "Update news"
         git push
