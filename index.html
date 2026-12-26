@@ -1,384 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>IT News Daily</title>
+<title>ITニュース</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+:root {
+  --bg: #f7f6f3;
+  --paper: #ffffff;
+  --ink: #23262b;
+  --sub: #6b6f76;
+  --line: #e3e0d9;
+  --accent: #2c3e55;
+  --topic: #7a3b32;
+}
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
-  background-color: #f5f5f5;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
 }
-
-.header {
-  background-color: #2f6fbd;
-  color: #fff;
-  padding: 12px 16px;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 960px;
-  margin: 16px auto;
-  padding: 16px;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 16px 0 8px;
-  border-left: 4px solid #2f6fbd;
-  padding-left: 8px;
-}
-
-.card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.card-official {
-  border: 1px solid #2f6fbd;
-}
-
-.card ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.card li {
-  margin-bottom: 4px;
-  font-size: 14px;
-}
-
-.card a {
-  text-decoration: none;
-  color: #1a0dab;
-  font-weight: bold;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card a:hover {
-  text-decoration: underline;
-}
-
-.meta {
-  font-size: 12px;
-  color: #777;
-}
-
-.sub-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.sub-list li {
-  padding: 6px 0;
-  border-bottom: 1px dotted #ccc;
-  font-size: 14px;
-}
-
-.sub-list a {
-  text-decoration: none;
-  color: #1a0dab;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.sub-meta {
-  font-size: 11px;
-  color: #777;
-}
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+h1, h2 { font-family: "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", serif; font-weight: 600; }
+header { border-bottom: 2px solid var(--accent); padding-bottom: 12px; }
+h1 { margin: 0; font-size: 24px; letter-spacing: .04em; }
+.updated { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+h2 { margin: 40px 0 8px; font-size: 17px; letter-spacing: .06em; color: var(--accent); }
+.list { list-style: none; margin: 0; padding: 0 16px; background: var(--paper); border: 1px solid var(--line); }
+.list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.title { font-size: 15px; font-weight: 600; }
+.summary { margin: 4px 0 0; font-size: 13px; color: #45484e; }
+.meta { margin: 4px 0 0; font-size: 11px; color: var(--sub); }
+.meta a { color: var(--sub); text-decoration: underline; }
+.tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; }
+.topic h2 { color: var(--topic); }
+.topic .list { border-top: 3px solid var(--topic); }
+details summary { cursor: pointer; margin: 10px 0; font-size: 13px; color: var(--sub); }
+.compact li { padding: 10px 0; }
+.compact .title { font-weight: 400; font-size: 14px; }
+.note { margin-top: 24px; font-size: 12px; color: var(--sub); }
 </style>
 </head>
 <body>
-
-<div class="header">IT News Daily</div>
-
-<div class="container">
-
-<div class="section-title">ニュース TOP10</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607582?source=rss" target="_blank">マイナンバー 約9千人分漏えいか</a></li>
-    <li>マイナンバー 約9千人分漏えいか。</li>
-    <li class="meta">Yahooニュース IT / Fri, 25 Dec 2026 08:47:28 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607576?source=rss" target="_blank">セカスト通販漏えい クレカ全桁も</a></li>
-    <li>セカスト通販漏えい クレカ全桁も。</li>
-    <li class="meta">Yahooニュース IT / Fri, 25 Dec 2026 07:52:39 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607560?source=rss" target="_blank">マイナポータル 30万人分漏えいか</a></li>
-    <li>マイナポータル 30万人分漏えいか。</li>
-    <li class="meta">Yahooニュース IT / Fri, 25 Dec 2026 05:00:45 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607557?source=rss" target="_blank">経産省がサカナAIに最大220億円</a></li>
-    <li>経産省がサカナAIに最大220億円。</li>
-    <li class="meta">Yahooニュース IT / Fri, 25 Dec 2026 04:42:00 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607504?source=rss" target="_blank">メタのAI眼鏡 オランダで販売禁止</a></li>
-    <li>メタのAI眼鏡 オランダで販売禁止。</li>
-    <li class="meta">Yahooニュース IT / Thu, 24 Dec 2026 23:11:14 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607485?source=rss" target="_blank">「Qilin」ハッカー逮捕の舞台裏</a></li>
-    <li>「Qilin」ハッカー逮捕の舞台裏。</li>
-    <li class="meta">Yahooニュース IT / Thu, 24 Dec 2026 14:04:03 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607477?source=rss" target="_blank">GMO 停止のFX関連サービス終了</a></li>
-    <li>GMO 停止のFX関連サービス終了。</li>
-    <li class="meta">Yahooニュース IT / Thu, 24 Dec 2026 12:02:37 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://news.yahoo.co.jp/pickup/6607472?source=rss" target="_blank">米IT2社 無許可天気予報を是正</a></li>
-    <li>米IT2社 無許可天気予報を是正。</li>
-    <li class="meta">Yahooニュース IT / Thu, 24 Dec 2026 11:35:28 GMT</li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://www.watch.impress.co.jp/docs/news/2167670.html" target="_blank">エレコム、タフなアウトドア向け大容量モバイルバッテリー</a></li>
-    <li>エレコムは、アウトドアギアブランド「NESTOUT」(ネストアウト)の新製品として、防水・防塵・耐衝撃性能を備えた大容量モバイルバッテリーを12月下旬から順次発売する。直販価格はB-N90が19,800円、B-N180が27,800円、B-…</li>
-    <li class="meta">Impress Watch / </li>
-  </ul>
-</div>
-
-<div class="card">
-  <ul>
-    <li><a href="https://www.watch.impress.co.jp/docs/news/2167769.html" target="_blank">メルカリモバイル、27年6月にサービス終了</a></li>
-    <li>メルカリは24日、通信サービス「メルカリモバイル」を2027年6月30日をもって終了すると発表した。新規申し込みの受付は24日16時に終了している。</li>
-    <li class="meta">Impress Watch / </li>
-  </ul>
-</div>
-
-<div class="section-title">公式ドキュメント・ブログ TOP10</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/" target="_blank">日本のクリエイティブ コミュニティと連携して責任を持って AI を構築する方法</a></li>
-    <li>エンボス加工された Google の「G」ロゴと、「The…</li>
-    <li class="meta">Google Official Blog / Wed, 23 Dec 2026 02:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank">ジェミニをフロンティアに戻す方法</a></li>
-    <li>ダークブルーの星雲を背景に、ヘリウムやネオンを含むジェミニモデルのカードに囲まれて微笑むメルビン・ジョンソンのポートレート…</li>
-    <li class="meta">Google Official Blog / Tue, 22 Dec 2026 19:20:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/" target="_blank">GM は、Google Cloud と Gemini を使用して新しい車載 OnStar アシスタントを開発中</a></li>
-    <li><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resize2_OSAI_LYRIQ-HERO_2.max-600x600.format-…</li>
-    <li class="meta">Google Official Blog / Tue, 22 Dec 2026 16:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank">AI エージェントにリアルタイムのセキュリティ監視をもたらす</a></li>
-    <li><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/real_time_security_oversight_as.max-600x600.fo…</li>
-    <li class="meta">Google Official Blog / Tue, 22 Dec 2026 14:30:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/" target="_blank">Ask Advisor の Google トレンドにより、スポット市場はより迅速に変化します。</a></li>
-    <li><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GA_AA_beta_social.max-600x600.format-webp.webp…</li>
-    <li class="meta">Google Official Blog / Mon, 21 Dec 2026 17:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank">2026 年に最も役立つ 70 のヒントとヒント</a></li>
-    <li>2026 年の総括バナーのアニメーションは、日常の 3D オブジェクトのマッチングに加えて、9 つのトピックにわたる「ヒント」の見出しを循環させます。</li>
-    <li class="meta">Google Official Blog / Mon, 21 Dec 2026 16:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank">Google の 2026 年を振り返る: エージェント時代の研究のブレークスルー</a></li>
-    <li>キッチンのロボット、ハチドリ、ジェミニ ネオンとジェマ 4 のタイルなど、2026 年の研究ビジュアルのコラージュ。</li>
-    <li class="meta">Google Official Blog / Fri, 18 Dec 2026 16:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">ジェミニヘリウムのご紹介</a></li>
-    <li>Gemini Helium と書かれたヒーロー画像</li>
-    <li class="meta">Google Official Blog / Fri, 18 Dec 2026 16:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/" target="_blank">ここでは、都市が信号機の時間を計って排出量を削減するのを支援する方法をご紹介します。</a></li>
-    <li><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ASK_TRAFFIC_Thumb.max-600x600.format-webp.webp…</li>
-    <li class="meta">Google Official Blog / Thu, 17 Dec 2026 17:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="card card-official">
-  <ul>
-    <li><a href="https://blog.google/company-news/outreach-and-initiatives/google-org/wellstar-small-talk-georgia-literacy/" target="_blank">Google.org はジョージア州の小児の読み書き能力をサポートしています。</a></li>
-    <li><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ss_261216_067.max-600x600.format-webp.webp" />…</li>
-    <li class="meta">Google Official Blog / Thu, 17 Dec 2026 17:00:00 +0000</li>
-  </ul>
-</div>
-
-<div class="section-title">その他のニュース（20件）</div>
-<ul class="sub-list">
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/" target="_blank">ストップアンドゴーを抑制するプロジェクトの内部</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/" target="_blank">Google Play は、2026 年にリーチ、構築、成長するためのより多くの方法を導入しました。</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/" target="_blank">AIが生成したアイデアを科学者が検証するのを支援する新しい基金</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/products-and-platforms/products/search/google-finance-ios-app/" target="_blank">iOS 上の新しい Google Finance アプリを試して、リアルタイムの市場データと即時の分析情報を入手してください。</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank">生物医学向け EmbeddingGemma の紹介</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/" target="_blank">2026 年のクリエイティブ ツールについてアーティストが教えてくれたこと</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank">Gemini Live 1 と Gemini Live Duplex 1 で自然な会話の最前線を開拓</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/products/ads-commerce/ads-decoded-podcast-lead-gen/" target="_blank">Google 広告キャンペーンで見込み客の量と見込み客の質のバランスを保ちます。</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/models-and-research/google-research/google-earth-ai-outbreak-resilience/" target="_blank">私たちがアウトブレイク レジリエンスで地域社会や公衆衛生チームをどのように支援しているかは次のとおりです。</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/" target="_blank">Gemini Notebook のイマーシブ オーディオ概要を使用して、学習をより魅力的にしましょう。</a>
-    <span class="sub-meta"> / Google Official Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank">AI の安全性は待ってはくれません - 国民を守るために今こそ大胆な行動が必要です</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/" target="_blank">Ignite 2026: フロンティアエコシステムの構築</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/" target="_blank">AI の野心からビジネスへの影響まで</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/" target="_blank">コントロールを失うことなく AI の価値を拡大する: フロンティア企業からの教訓</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/" target="_blank">Microsoft Copilot ハーネスの紹介: 真のマルチモデル エージェント作業の可能性を解き放つ</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/" target="_blank">フロンティアになるためのプラットフォームアプローチ</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/" target="_blank">自主退職オファーの導入</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/20/advancing-digital-sovereignty-with-greater-control-and-choice/" target="_blank">より優れた制御と選択肢によるデジタル主権の推進</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/" target="_blank">エージェント内部関係者の確保</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
-  <li>
-    <a href="https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/" target="_blank">Microsoft、Azure Maia システムをマルチギガワット展開に拡張</a>
-    <span class="sub-meta"> / Microsoft Blog</span>
-  </li>
-
+<div class="wrap">
+<header>
+<h1>ITニュース</h1>
+<p class="updated">2026年12月26日 23:19 更新</p>
+</header>
+<section class="topic">
+<h2>重要トピック｜マイナポータル・マイナアプリ</h2>
+<ul class="list">
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE0tLTZWYV9YYkVVT1diNEdPMkRoN1N5M3ZXOTF2bjhfOEFfS01ma1NKVzlZNnRSdlJkNG5nWi1zOE81RDg4d25sd2VCczd1TUR6bl9wZEJJQkVhcjV3V1E?oc=5" target="_blank" rel="noopener">「これは許されない」怒りや呆れの声も マイナポータルで情報流出か (2026年12月26日掲載)</a><p class="meta">ライブドアニュース ・ 12月26日 22:25</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9UYmktMTRWNGhuM2xPeHhWME9YZDJkV1lURnRfTjdhNm55TmJ2cVJFZU9JemRrMnVCTWNhaUlPNmhkQnNfdWlDV2ZSVXpZOUloeVlfWV9hdExCemFfNk5Xc2NCQVBGcEVsY1E?oc=5" target="_blank" rel="noopener">『マイナポータル』の電子申請システムなどへの不正アクセスで約30万人分の個人情報が漏えいした可能性、マイナンバー0.9万人分も含む</a><p class="meta">AppBank ・ 12月26日 20:55</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1CaGZIcVJueGFuWDRkUnFzWWFfTXlRMFJsRC11cy12MWJTbjZhMkdaQmJrNU8wTW5UNGNNaDJBUGdhY1haVDZWM1ktYU93aUVDWmJnRGwzMmVLVDFoM1ZMTDktNjNySm9xeE5LcWNSaDVVRzE1aUE?oc=5" target="_blank" rel="noopener">マイナポータルに関するお知らせ（メンテナンス・不正アクセス等）</a><p class="meta">福島市公式ホームページ ・ 12月26日 19:45</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBzLUdaZ2x5Z2xmY2dQOVhoMjFRLXFhVjhqalpsMl9PMXdiVGxjWEd1MUt3bzM4UWk1WmwwWi1LcXJSUXh0THRqb1hsUWJRQjVRMG1v?oc=5" target="_blank" rel="noopener">「システムの隙突かれた」マイナポータル不正アクセス 被害範囲も未確定…揺らぐ制度への信頼</a><p class="meta">東京新聞 ・ 12月26日 19:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQaVdtMWNKekNTWmtfc211dEQ3VlNNZXMzLUpiUWRicHhVdG9GSkY1djN3VjVYNkRVUHItVERUbXVRYmJNalRIZTU3aUs5ZDhPbEExRnppeWZ4cmJZVTV2X0dSR0JVNUJyUU1UTUItb25hZ3ZhOF8weXRJT0Vxc2t2ODNxcWFSMG01Y3N1VHF3?oc=5" target="_blank" rel="noopener">マイナポータル関連30万人分漏洩か 公務員削減と行政のIT人材不足の実態 #エキスパートトピ(今野晴貴)へのコメント</a><p class="meta">Yahoo!ニュース ・ 12月26日 17:10</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE84bHRqbHBNMGlmdmlpeTNweGZNTlNlQ0tyeE15WGtsRWNLRWJwT2NadW55TGczTURzei13b2ZjY1h6YlVRRXRYUTREeWJuSmlMY0E?oc=5" target="_blank" rel="noopener">マイナポータル関連システムに不正アクセス、約30万人分漏えいか 一部に個人番号も</a><p class="meta">電波新聞デジタル ・ 12月26日 16:22</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBNRkhFa21wYkY1dHdOVFFSQXgxYXp1dWJpeXVRMWZfS0t4cFZNY2toeXRVbm9mYWtOZi16YXgtVjVLWU1PdFB6VkRKTEg1enNydllyc243NURqLVd6SzVJNnRzZ1dKaUJHQ2Q0VA?oc=5" target="_blank" rel="noopener">マイナポータルの電子申請に不正アクセス、</a><p class="meta">テレポート株式会社 ・ 12月26日 12:32</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFB6dFRTZndzclZkZ1lIQ01VZzdFUUpEODI2bDZCMFNrV25RaXgxTGdkQlhLYjhNaEF3SnE2VlFhMnRqdjcxekliYTdDUzJmaEhIcXozVzJGQUlqdmRj?oc=5" target="_blank" rel="noopener">マイナポータルで約30万人の個人情報が漏えいした件についてデジタル庁が釈明</a><p class="meta">マイナビニュース ・ 12月26日 12:19</p></li>
 </ul>
+<details><summary>ほか82件を表示</summary>
+<ul class="list compact">
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE91TjVmWUxQd1JTdktqVWRzZ2hIYkVRQnhkNE9SdTZFNHJuQUFleG43VzJwZkRYdnBFY1RxZlB3NWxGUGZxVW5IWW9vMlc1c1I5SkZfekRXeEhHVmNaT0FKeDhWcDNzT09rRFg2OU1VaTZORE1VX21FUGxvOVQ2LVk?oc=5" target="_blank" rel="noopener">「税金の無駄遣い」「許されない」の怒り続出！口座情報まで…マイナポータルで情報流出か、判明した“ザル警備”</a><p class="meta">Yahoo!ニュース ・ 12月26日 10:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5fcUtUX2tuWlRIQzBJaUVrcXpDOVBOZ0JoSXRuSlgwTExvdXZZRlpEVjMxOVpCRkdUVHF2NGNkRG8xcFdzeXItdnZUY0UxRk9PczJ1VlRhSzBMckRW?oc=5" target="_blank" rel="noopener">古川俊治デジタル大臣、マイナポータルで個人情報流出の可能性を発表「税金の無駄遣い」「許されない」国民怒り、判明した“ザル警備”</a><p class="meta">週刊女性PRIME ・ 12月26日 10:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE4tLWRUQlJHMWVJUkExNTFoaEhvMUZXV3pLWVF2bmZrcjVhQVdta2dDUER2MHAzNVlENXdUb0czdjZQOWF5ZG55OFRDRDRPMWtZQ2JN?oc=5" target="_blank" rel="noopener">マイナポータル関連で不正アクセス 30万人の個人情報漏えいか 制度の信頼揺らぐ事態</a><p class="meta">東京新聞 ・ 12月26日 09:15</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQTdLa042RnlaUU80UTRkU1NwR1JLRUp1dXJJMHlrNGtnM2V2MWliQUNock1QeEFfdmNmUkR5aEZ6NWNvX1ZQNE8ySEtvamx1U0JjNWx2UzBHS1hkZTg0RVp4ZUtzcy1OSTF0Sk8zOXcxZUpyREZQY2tNWUtPMW84NmVhV2pEYXgy?oc=5" target="_blank" rel="noopener">マイナポータル関連30万人分漏洩か 公務員削減と行政のIT人材不足の実態 #エキスパートトピ（今野晴貴） - エキスパート</a><p class="meta">Yahoo!ニュース ・ 12月26日 08:50</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1SaTBjUTVmT0luYUctVUNVTWlXOTlXR2JSUG5iclJFZ2JIOUNXSUkxNzB4STM5NXNOMEtjaVVDUkpkcV9lWWRRSkJKMFNqcXNVZl9DNGFyVllxcks1WjlhYUROczZwY3EzaDY4NldKLUtmbjA?oc=5" target="_blank" rel="noopener">マイナポータル、約30万人分に漏えいの可能性 12/29〜1/4朝は閲覧も含めて全体が停止</a><p class="meta">innovaTopia ・ 12月26日 08:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE5jZHYyeHF2cVpYTlJwWnBRejJYZzhBN3h2RWRfay05UElROVBIVGFXci1FNURKNFZlaHdFUjlKVDExajNKenNuWlJSTTVRVmF1REx2djZ4cTBycW1tMG1SN01BbTVtYVBaRlJyY2Qza2pyZ2ZyZ3g4?oc=5" target="_blank" rel="noopener">マイナポータルの電子申請に不正アクセス、約30万人の情報が漏えいのおそれ―古川大臣「二次被害は起こらないと認識」、引越しやパスポートの申請は停止中 2枚目の写真・画像</a><p class="meta">GameBusiness.jp ・ 12月26日 07:45</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1PbzM5SE01UDFjcEJSZW5weVBaZUtmbERPTnlmclZoT1JqdlV6QXpia2xxVjRZcHZMUFZjY21EME1rdHd4YkZ2ZHhCWUFQUVpHYUYxbG4zTFZxT3dtVUFQR2JBRi0wQ0t6Qm1iVURZOHI3VzFWZ2p6WGU1YkJSaTQ?oc=5" target="_blank" rel="noopener">マイナポータルが不正アクセス、マイナカード利用者ら不安の声…「攻撃受ける間口広がりリスク高まっていた」指摘も</a><p class="meta">Yahoo!ニュース ・ 12月26日 05:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE80YjdBS0ZHSUdxWWJvMlgtU1JhOGF1SlptZVAxQ2N3RUY3RGtSQ3U2Y0NwRXE5aGpualJPY2tRMjJkeHdyWDNxb1dhZlZ6d09jR1FSQ3Z0VU15YVk?oc=5" target="_blank" rel="noopener">３０万人分 情報漏えいか</a><p class="meta">下野新聞社 ・ 12月26日 05:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE8tSzQ4encyajAwcFRfYW80OFNjaHJLNFk5Tkh3c1I4NjhhUDVjYzdhLUFjZ1N6S0lZdDY3eEh4U2hRUm9GQzllYVlrQzlHN2NDY2lqWTR2MV92VHhCTFE?oc=5" target="_blank" rel="noopener">マイナポータル不正アクセス 30万人分漏えいか 手続き停止 (2026年12月26日掲載)</a><p class="meta">ライブドアニュース ・ 12月26日 05:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxObXVZSjBwX1V6bV9uVGtDdWZ5ODNhcVNwMkJEMlFaRzZvSXN2UkRaUVpDUG9FekZ5QVlQV05uYlN0czBJWldKUEtWbUlCQVE4cjU0c2lab1IySWdlTnNIRVJZLUJsTzRtY3Vhczh3WFUyWFF1ZzNFQzRLa3QzNDRqcTMySkNDM002UzRYT0VyQQ?oc=5" target="_blank" rel="noopener">マイナアプリ、提供開始 機能統合で利便性向上</a><p class="meta">山陽新聞 ・ 12月26日 04:20</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ueGM4SER0QXJwMVBwYmdHWHNaT1VvRnhRWDVHSFhNZlU0NlBQRXpZVmJ5X0NJQWxQbDF6NV9LNEwzOXlsLXdid2M5LVI4c0R1MHJNR2ZpQ3ZOQUN5LXpCeTdmSUU?oc=5" target="_blank" rel="noopener">【写真・画像】マイナポータル３０万人漏えいか 制度の信頼性揺らぐ、対策急務 | | 全国のニュース</a><p class="meta">佐賀新聞 ・ 12月26日 00:49</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE5xVTVHX1dWS2lDa1ZaS3NiVkNJb1RKQ0ZxWnFKRDdLLXBtTnEwSHpmM2Rqczh4QUZzdDU4OGdoV25QRl85ekhmWFBGTmpfTWVzVWRELUFldw?oc=5" target="_blank" rel="noopener">「マイナポータル」30万人分の個人情報漏えいか 9000人分のマイナンバーも「多大なご迷惑を…」デジタル大臣が謝罪</a><p class="meta">TBS NEWS DIG ・ 12月26日 00:44</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQbzh2WUhWZE1zTmE1STRCNVFzZUpmTzFPNFl5ZDFEZW9KMDdVeHlGTXJ2WXJQWE5hOXlQTzVZaFhHaTZ5b0ZCNVIzcmU5dm83VTd2WFlWVEVpWFBpSGRFaEtiTUI4NDhtdTlPR0RyU0tPQWxUcGJzX1BKZVVTczUtQU5RcUkxdXJUbGI4bWtyaG1LUWs?oc=5" target="_blank" rel="noopener">マイナポータルを利用した電子申請システムへの不正アクセスによる個人情報の漏えいの可能性について|朝日にいちばん近い街</a><p class="meta">根室市 ・ 12月25日 23:50</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBXemRIT3F2M1hZdmJ1WlN3WWoxYk0xNkg0OS1qd0tFMTZrMmdaNkxPWVRwLThEbkdocFh2LTYzOVpyREdWbWdIb0dSMGRERjcwUnFaZS1FYm8wVnFPWFpSR0tZbnBTQnQ2Z001cHNSYTlFTTVrVU5NcQ?oc=5" target="_blank" rel="noopener">マイナポータルを利用した電子申請システム等への不正アクセスによる個人情報の漏えいの可能性について</a><p class="meta">葛城市 ・ 12月25日 22:06</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPQ3dkT081RVpPRnhjUEtZNGVyanpIZUVIMHNJMThMbFJoRTNoYnNNSWlOTXZnNjBrOF9GUlowM0tkb3VuVXl1cGJQT2ZfYVZCVkdla1hUVjU5SVdiRF9xNUx1eTJ0d3RzNjc4aHNKUUtwLTJSOW1WT0J1TkdkZ0F0ZVRYaDA5aE9iZ0VJVzJn?oc=5" target="_blank" rel="noopener">漏えいならマイナポータル稼働以来初、「利用者が申請を中断した際に存在した情報」が漏えいか (読売新聞オンライン)</a><p class="meta">Yahoo!ニュース ・ 12月25日 21:34</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFA0VnpJamVXM2htRml4dW40N0xSbFlfVFVvV0x6R3hIM1JMNmtuLVFEbDI5U3h4TjR5ZkIwRm4tMUxaSVl6b080aFUxUDRQV1pxN05yam5McmJoa3QtNG5idEE5TnA?oc=5" target="_blank" rel="noopener">漏えいならマイナポータル稼働以来初、「利用者が申請を中断した際に存在した情報」が漏えいか</a><p class="meta">読売新聞 ・ 12月25日 21:34</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Dai1za3hJeEtUUkx4akhGU1lxTUp0NDhVSllNUkdndzVhSmlydVpYSUdJTDNrNDJ3dFJFUDRYSUdqU1ZyTzYzc1E2Z3RYZnRCa0luSjc5QTc?oc=5" target="_blank" rel="noopener">マイナポータルの一部機能の停止に伴う厚生労働省関係の手続等について</a><p class="meta">厚生労働省 ・ 12月25日 21:24</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/enterprise/articles/2612/25/news090.html" target="_blank" rel="noopener">[ITmedia エンタープライズ] マイナポータル関連システムに不正アクセス、約30万人分漏えいか 中断した申請データなど</a><p class="meta">ITmedia ・ 12月25日 20:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wZ3dUYXJJTVlMVUNLVHg5Vzh6RjM3QjhaMkwtVkNOY1hrY1ZWT0llOHdycmQwVC0xOXNfVnVwekhEWFk1R0lyd0JXNEpPek02Umt5S2ticm4yTGg0V3RiaDRrTEU4T1k?oc=5" target="_blank" rel="noopener">【そもそも解説】マイナポータルとは？ マイナカードと何が違うの？ [情報漏洩・個人情報流出の最新ニュース]</a><p class="meta">朝日新聞 ・ 12月25日 19:30</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE92ODQxUE8xZ2htS3F0WVVxT3dvUEdUZ3ppSjVoWTV6aUtybDlqb21jUW5ic3VlRlJNR2RUam11eGpnWHo0Zi1VNjNhdw?oc=5" target="_blank" rel="noopener">マイナポータル30万人漏えいか 制度の信頼性揺らぐ、対策急務</a><p class="meta">47NEWS ・ 12月25日 19:28</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ELTN6M2xFVEJzVW81OFo3aGdFLVJWV2lSUkwzWU9hcUQxZ2NmUVhOU2pzcW4zYTR6d1NfTGRNc3BkZzlnWWRyNTd2a0kyRGpIajlzUzV4bEhvT1lUcXNFR1Qwcw?oc=5" target="_blank" rel="noopener">マイナポータル３０万人漏えいか 制度の信頼性揺らぐ、対策急務</a><p class="meta">山陽新聞 ・ 12月25日 19:28</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NOG5GbzZIQVphN1I3LWFyM3l4MEUwXzQyeXN4Wk9aZm03akdJTUJ1b0VseFBlUkFtQjgxa3BxNzV3UzFIUU1Ea0ZCV3A0ZjdRdjJSMG9xQzl4R0V3Q20yREl3?oc=5" target="_blank" rel="noopener">マイナポータルへの不正アクセスによる影響について</a><p class="meta">深谷市 ・ 12月25日 18:51</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBQemJETWVRYVo3QlNWb1RBUFlwLTdITHh0VE9zMlYzTmZ6cUlLakpoZEhGOVQyUklxZ25RMUM3cE5MR0ZuRnlCTFdZQklKN1AtQjlyMmtZbkYxbWcxdXc0bnVzWTJmMWhEYTZTYktxWmM5QzNWMlU4RHFDYl8xN1k?oc=5" target="_blank" rel="noopener">マイナポータルの電子申請が停止中、1月4日までに届けたい給付金の請求書や14日以内の国民健康保険の届出は、いまどう出す？（LIMO）</a><p class="meta">Yahoo!ニュース ・ 12月25日 18:29</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPU1pSV3h0N0w2d1NnanBuSDJGQUtjdzVFZV93M2NlalBqVjN6Uk83WFVnSGcwUEZfRW5iNGdqRWZGWTgtVzdNQnA4Z3UzQkw4X1doT0tfbHZKQ2YwdlVHcy02LTdTTHpjcWdtRVVsYk5TOTlUTk16dWlNUmlNYy1GOUgwOGJaajNKQzZR?oc=5" target="_blank" rel="noopener">マイナポータルを利用した電子申請システムへの不正アクセスによる個人情報の漏えいの可能性について</a><p class="meta">ふじみ野市 ・ 12月25日 18:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMidkFVX3lxTFB3TFVMcEpxSC16cGxHellqNEx6ZE5jU1JqRTFhanV6eE92TWRCcmotMFRiRDUyX180Z0xrY2F2d3RyOEhmU2I4aC0tTVBabXYtY1NxUHoweTFJSXlZb0hFWVZmeUlFUUJzWkh4RzlvX3NOWlpKWGc?oc=5" target="_blank" rel="noopener">マイナポータルに不正アクセス マイナンバー含む約30万人分の個人情報漏えいか</a><p class="meta">サンスポ ・ 12月25日 17:56</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMickFVX3lxTE9UNGM2WkExZVlGa25KS2ZzYWZaVHA0WXhtLUlIY1lFM2FEcl9WLTZ6cXJMb3NQb2pTdDBfNkdGTkdPN0djWkdSU2ZMNnFpS2NjZncxek1mc05hMGhhYWlfLW5wcEtUMnFuaWhObUZraVU5QQ?oc=5" target="_blank" rel="noopener">マイナンバー含む30万人分流出か マイナポータルに不正アクセス</a><p class="meta">テレ朝NEWS ・ 12月25日 17:52</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFB4TXhhQTc2OXcyM3ptbGZadm9zd1I2djl3NU5WeUZfUlRySDB3eU9YbHcxYzNQTTZfZzY5ZEszQzBJa09pRXBhcU16aHd0ZmRIQkpwWXI4djU?oc=5" target="_blank" rel="noopener">マイナンバー含む30万人分流出か マイナポータルに不正アクセス – Quebee キュエビー</a><p class="meta">QAB 琉球朝日放送 ・ 12月25日 17:52</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBpQWhRRHRrRHpUSzB4Q01PLXdrYlpWaTZKb2NZQ3NkX3hrQjJuRU01X293bktqQTk4VzhleDcxT1U5OHp4eXpBcmhrckM1b1ZaNlh0OFZuODZfT2JFRklHaVltMVo?oc=5" target="_blank" rel="noopener">【ノーカット】30万人分の個人情報流出か 一部にマイナンバーも マイナポータル関連に不正アクセス 古川デジタル大臣が会見</a><p class="meta">テレ東BIZ ・ 12月25日 17:45</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSUkzcDdMZkVnaDllOG83ZFVDU3AxSUJRR2VIM2xTOVlyYl9YVmt1SFcyN1dUTG9UZDN5VzlKVGtSLVdlWENsaUxya01hM3ZjYWU1VUp4WUdJdDRrUVVuZ2g0aHZjS01FSUtfWUJ5eW5idGFiSFdvNzhYbm1iNHZVVjEwaTN3Wkdvd0p3c2MtOGpfVW5ESTNpSlhMX1AyVVdQd0trUWVFTzA1UQ?oc=5" target="_blank" rel="noopener">マイナポータルの緊急メンテナンスについて（デジタル庁による続報）</a><p class="meta">滑川町 ・ 12月25日 17:33</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBteXBCaWM1bTlIYjdDb3ZVRFNDV01SUGpvcTVjVnY1VnRlOE1PeXdBNjhQXzZNV0N6RG1ZYm0yMHVORmdtSi1BckttNUVPX2JlU1lXb1A4RQ?oc=5" target="_blank" rel="noopener">「マイナポータル」へ不正アクセス マイナンバー含む30万人分の個人情報漏えいか 二次被害は確認されず デジタル庁</a><p class="meta">TBS NEWS DIG ・ 12月25日 17:19</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE52dGRRd0xqQ0xjdV95QWg0dXY5RDBsV0pFWDZmbXhQeXFTYTlhRnRvT3ZiVDZ4b1R1TTUyWkdKc2kyMi01cThSWHkwYUg2MFNlT29ueXJTY0xZbTJ3bFV4WWtibmRpaGc?oc=5" target="_blank" rel="noopener">マイナカードや保険証は使える？利用できないサービス、復旧はいつ？ [情報漏洩・個人情報流出の最新ニュース]</a><p class="meta">朝日新聞 ・ 12月25日 17:04</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9OVUdZUjJqMWU3WW92QkVvWDBROHZJN1hRRFJoOGk2UDcwcm9Td3phdUpQcVdtNUVhSFZEWjNmbXFJbVc5Tm9ZUThsalk3TWFETDk3dkk4eDNOcnBCVXc?oc=5" target="_blank" rel="noopener">マイナポータル 30万人分の情報流出か 古川デジタル大臣「深くお詫びする」</a><p class="meta">テレ東BIZ ・ 12月25日 16:54</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBlbFVFdVBjU3djSE4yMHZDUmFPLUhhMmt2RVlwQTU1T0xESlBNUzZHVnNNNTU0Rms4ZzFlSFdaUExHR204amdZblZwaGJ1c2NwMFZXOV81UDlUQ0lRSUZNc1ZEUQ?oc=5" target="_blank" rel="noopener">マイナポータル、３０万人分の情報流出か 不正アクセス、マイナンバー９０００人分</a><p class="meta">時事ドットコム ・ 12月25日 16:47</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBYaUdlSHh1b3V5VGR5UFpJWndTOVlydE9aWVI4VDBTQ3lsQkh0VnNfdG5ha3hnN2lqbmx1VmVVY0UtNE5qcVBodWFDQ0pSZTlkQTN6aW14YU0wcEdnWjdHNjA5UTZlc2hIVVdSVlF1TGd6QmN2WGlvdGVuVTU?oc=5" target="_blank" rel="noopener">不正アクセスで「マイナポータル」約30万人分の個人情報流出か マイナンバーや口座番号も</a><p class="meta">日テレNEWS NNN ・ 12月25日 16:25</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBqeXh3S1FCb3VaWVk1dlNSUmZYLWk3QkwzSS0tdVdhd2VCVTVmSy00aVQ5cmd1Q2hzYzZPeUppeTcySGxNSkhhMTU5N0EwT1FYU09tWU9FcTd2MjkyQXMzU2EzdVVGM0U?oc=5" target="_blank" rel="noopener">マイナポータルとは？DXの中核 マイナ普及に巨額予算、トラブルも</a><p class="meta">朝日新聞 ・ 12月25日 16:20</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNZ1lpdVk5Sk9vczRKRXVPVFktYzdMQ0pWRjZNdXRkY2cyQkJjNklkVHI2OG1TNXRCQzRDRTVSTDdnV0JhR3h0aDMyV2xJbzcxOHJkN2VlMjdHb20yd3BrRmVRMjZ2SVplUFhGMHZ5V2tLU1FUYjJJVzczMUo2TDNwX25MQUpUYkJQN01XSTBn?oc=5" target="_blank" rel="noopener">「マイナポータル」への不正アクセス、約30万人の個人情報漏えいの可能性 (ケータイ Watch)</a><p class="meta">Yahoo!ニュース ・ 12月25日 16:05</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1CdGxLV0pCMUFUTVpFd0hsZDhRSWpSRDBXMzgwUGxDeTN4UDF5NUJjQ0UwSnpyZ2M1WDZ3VE5KR2U2bGRQWDJhalVWcUNyOXFqTFJnel9XbExuaWQ5?oc=5" target="_blank" rel="noopener">マイナポータル経由の申請システムに不正アクセス、約30万人の情報漏洩恐れ</a><p class="meta">日経クロステック ・ 12月25日 16:04</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5yUGp3d2dKVlQydVQ4YnRvN3ZSRDR0eWdRNHlEeDVUSUZDMTJBOFY5eVNPdXpPRVVCdzFRYlVXQkZLX3ZwN25HSktjLXpNSDhFNjNCcnR3RGlZVTBqdzVFX2NSZmhUVkJuNGFVYTI5ZmVJN3dfcUJCM2g3U09NS0k?oc=5" target="_blank" rel="noopener">マイナポータルの「電子申請システム」に不正アクセス 現時点で約30万人の情報漏えいの疑い（ITmedia Mobile）</a><p class="meta">Yahoo!ニュース ・ 12月25日 15:55</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/mobile/articles/2612/25/news087.html" target="_blank" rel="noopener">[ITmedia Mobile] マイナポータルの「電子申請システム」に不正アクセス 現時点で約30万人の情報漏えいの疑い</a><p class="meta">ITmedia ・ 12月25日 15:45</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9qRHpQeWY1MVRoSGJXYUJyVktyS09ZVzlRWDQ4RGFPUkRJaHlEaGJkUDA2RkFYS1NFNzkxM0ZqajZYS0hVdkJrVl9FeGRXbFo1c2NES1lYSWZ1QW10SndEa0NnVjJYc0t0OEx0NVZaRdIBaEFVX3lxTE1sNDMyR0hoNFYxM0VUbU5nV3FjeFRkM1ZOYnN1ZzYxanZGQU42UTlGdEMwdUZYX3VqcGRGUk5pekJ5QjZxeXRWWHVCU2VRYzFwT0FTNUdsREdPbjhONmxnRTNvOTVaQUpY?oc=5" target="_blank" rel="noopener">マイナポータルの「電子申請システム」に不正アクセス 現時点で約30万人の情報漏えいの疑い - ITmedia Mobile</a><p class="meta">ITmedia ・ 12月25日 15:45</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40V1ZUUnpTckVScVVYN0xOcnJ1WHJmdEo1UlBySHZqVlMySGRFajJpQlNGUlhVZ0RTMTFPZzllUlhUQ0VaWmQ3UUdWYTRtX0h6RVJOSHBlbnpWd0NhNUFjSnppTHVmYlk?oc=5" target="_blank" rel="noopener">「マイナポータル」への不正アクセス、約30万人の個人情報漏えいの可能性</a><p class="meta">ケータイ Watch ・ 12月25日 15:35</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/news/article/2612/25/2000004415/" target="_blank" rel="noopener">[ITmedia News] 「マイナポータル」に不正アクセス、約30万人分の情報漏えいか 一部はマイナンバーや口座番号も</a><p class="meta">ITmedia ・ 12月25日 15:35</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9YYWdsWTdibTZRRkFTLXMtU0VPcjVRbldjdGw3R2V0ODZwVUlUZUNjaE1vN2F1eEZfUTZJdldvOG04MGhoazlKRDhyQzM2WTJ1N0k1NUgtdjRSWDZ5dlJjSGlLZnRKbG9mc3c?oc=5" target="_blank" rel="noopener">「マイナポータル」に不正アクセス、約30万人分の情報漏えいか 一部はマイナンバーや口座番号も</a><p class="meta">ITmedia ・ 12月25日 15:35</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rd1hXWXBRVEljeXVZWlFkSS1OX1lTWUxmNl96SXdWLTVlM0FpSFdGb3hsWDdvUzRkcmFsRjN3d2dURHI0VGl1dzAzVmpZOU00aWdZdEpGT1dmZUo1RVYtWFB2RXJaTWs?oc=5" target="_blank" rel="noopener">マイナポータルの電子申請に不正アクセス、約30万人の情報が漏えいのおそれ 古川大臣「二次被害は起こらないと認識」、引越しやパスポートの申請は停止中</a><p class="meta">テクノエッジ TechnoEdge ・ 12月25日 15:32</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBiVjk0Nm5KT1VNMTktd2VhQ241ZVZPTU1kU0lrQzl5Mlo1eTQ5MXF1Q1JYTnhHV3VhOU1YWGFrWFItcEN6Y01IMw?oc=5" target="_blank" rel="noopener">マイナポータルの電子申請に不正アクセス 約30万人分の個人情報漏えいか</a><p class="meta">株式会社アクト ・ 12月25日 15:27</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBvX0NNb0ZSeVI2d09yV0VzaDZTd0RSUlRHQkZGcExocmZfVlZaaGxnRFlaNmRQZjkzNkFTUzg3NmdTZjRDNjVvWmhaRFlDeGNEb3dmXzRBbUtCd3FPd29aMFVxaER5cWFxbmNieg?oc=5" target="_blank" rel="noopener">マイナポータル電子申請システム等へ不正アクセス 約30万人分の個人情報漏えいの可能性</a><p class="meta">ScanNetSecurity ・ 12月25日 15:20</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBscklpZzByelMyU2VMQ1hVWlZYQ0l3eW5PRVVnOXo3T2QzQU1nZDNWTnVDVmpVR3FVLVJlT2NRNjFzSzFCTGhsWlp2WnhPWjVnM1V6TGEwRXRzNTNjMFktUnZRLVFGV3lSbXZkX05vSi1kcUVKM0tsZFVPcDhDeWc?oc=5" target="_blank" rel="noopener">「マイナポータル」に不正アクセス、転出届やパスポート申請などのサービス停止…復旧のめど立たず（読売新聞オンライン）</a><p class="meta">Yahoo!ニュース ・ 12月25日 15:16</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HbnRhRFp4VkNuOEZLbjNUaWJvQjVXdU1Rbm9GSVdTVTY1WHhHM0VaMzRZWTE2MUtITXphOEMyQUZEdlZNU3BzeUY5NUFCMUJwb3FKSk83aw?oc=5" target="_blank" rel="noopener">【速報】マイナポータルへ不正アクセス 約30万人分の個人情報が外部漏えいの可能性 古川デジタル大臣が明らかに</a><p class="meta">TBS NEWS DIG ・ 12月25日 15:12</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBZc3pfQUs5U0tvV0ZDbTlObHJPMUJyTTZGRXV0REg4emFiVW5BWkQ4T2xnQVpIWjNrNWxLX3ZfZG1pNVNNOG1kT29CSHdlRTBaVUtyd09RQQ?oc=5" target="_blank" rel="noopener">マイナンバーカードとマイナポータルのアイコン - マイナンバー漏えいか 個人情報約30万人分 - 写真・画像(1/1)</a><p class="meta">西日本新聞me ・ 12月25日 15:06</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GRnZEcWVRTHZJbHc4WXBCUV91eFo3R0tCX0JCMmV0dG1sUG9Ta2VWd3BpcFFjZzg0UTZNaV9vaDI5ZWJCVE42SXh5elpvWW1fX3FKZ3dwVnJPZUNVTWc?oc=5" target="_blank" rel="noopener">マイナポータル、３０万人分の情報流出か＝不正アクセス、マイナンバー９０００人分</a><p class="meta">時事通信ニュース ・ 12月25日 14:59</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5tZ3V6NDVuYVhfNWw3NTFia010N3hiUThQQ1hSaG5SUXlKUWhVbUNHVW9hcTFJSFNCa213dlQzc09BbGFHOWJ1QlphRzRLWDM2ZzJTQVN5aE90Wlh0SDU5cHVWd0hRaFlsY0U1QTVjcjU4S3c5?oc=5" target="_blank" rel="noopener">マイナポータル不正アクセス、マイナンバー含む30万人分漏えいか デジタル相が発表</a><p class="meta">BigGo ファイナンス ・ 12月25日 14:55</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9TX2NGc1RNN3lWWVotckxScHZ4N1ctekR2S1RzRi1CN3RkRkhxcHFIaWpkUG93V05LZ3FkT0ZXZVRfNVFJZnRZMXZPVENPVUpSSi1PU0FqMklmZ3gxWGZtSFNSRzFLTjEweDY0NEdENnFOR1ZHS3c?oc=5" target="_blank" rel="noopener">マイナンバー漏えいか、個人情報約30万人分 「マイナポータル」のシステムに不正アクセス</a><p class="meta">サンスポ ・ 12月25日 14:39</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kcmRKLVpjaHBJSkpyeHJfTWI0N2hZTmpLVG50UFNNX1NhV25DaUZka25OdFQ4NlFSVG15enhRQjRZYkRIbmx5ZW80ZUN6M0thMEtCcVBjdmhORUhaSzBpY0p3enlFcFk?oc=5" target="_blank" rel="noopener">マイナポータルで約30万人の個人情報漏えいか－不正アクセスで</a><p class="meta">TBS NEWS DIG ・ 12月25日 14:35</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFB6OXhKaWJrVGVUSlF1UDdEbmNOSFc2V1Z1UVg5X2ctc010bzhaMHNfcFQ1dUFlOXlCVGRwTW83eEp3VVVNWWJVLS1ybjU3eVVVUzZ1ZXF4eFR3SHNHMEEwTVZ2T0w0d05tQ21iMmdGNjVlbEJW?oc=5" target="_blank" rel="noopener">マイナポータル不正アクセス 30万人分の個人情報流出か 電子申請サービスは停止中</a><p class="meta">BigGo ファイナンス ・ 12月25日 14:35</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1wREh4Z3duQjJPclc2S1BEYTVlblJBMDB6MklRZkllTTI3Z1lWODlNeDBBbkt2ZDVkVDZRUDk3cmR1RHRwOFd6ajcxeUFaNWJRRnN4STV5S1c4bWRxTFE?oc=5" target="_blank" rel="noopener">マイナポータル３０万人漏えいか 制度の信頼性揺らぐ、対策急務 | 全国のニュース</a><p class="meta">福井新聞社 ・ 12月25日 14:34</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQMkYxa18tRWVpZ01YS29Kd1ZGSHp5aGp4bmpDSWlNRnU2RU92RGRkY2tRSEVqSnJiMUhlckdGMG55YzhabktkeTJSRngwbEZuOUx4S0lsVUtCUlE3OFhjVWdtM3FrV1JKLXZybUMzVUJ0VkF0dElydlJiYXp2SVc4VDRXV2dxckZNLW9QdXc0WEw?oc=5" target="_blank" rel="noopener">マイナポータルに不正アクセス、約30万人分の個人情報漏洩の恐れ マイナンバーは約9,000人分が情報漏洩</a><p class="meta">合同会社ロケットボーイズ ・ 12月25日 14:22</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5PeW90TEVxWkFuQXJkRWVKeHo3cUZGOUJVcllXYVVzaGRsd08zalF4Y3RkM1k4MXNMeVhuaVJWX3pEQUN3clR5Y2lIa0xCUUppSU9fbmVZZWFjVVM2aDdEbE04R3hhWWZvNkpJV2xlX3FqY05ZM25nWjIyZDZMbFU?oc=5" target="_blank" rel="noopener">マイナポータルに不正アクセス サービス一部停止で影響大 困る利用者 見通し立たず（テレビ朝日系（ANN））</a><p class="meta">Yahoo!ニュース ・ 12月25日 14:15</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE91QVZKVFp3cTRkc0IwQS0zTmwwUlEyaVVhdGR5UnNrNGducTRENEpudlQ0aEdFUGNsSjVKWG85anFZUnpNUWZrdnpMU3g5eXROeFE?oc=5" target="_blank" rel="noopener">マイナポータルに不正アクセス、約30万人の個人情報流出か マイナンバーや口座番号も</a><p class="meta">CNET Japan ・ 12月25日 14:14</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOTUFKV2ZnTnhXV0tjYkZUeEtuZnFXMXBBZi1VMEdlOE1xNkdVd1NpUWI1OEZKV2oyazFERUpOLXRTZEd5cjlWdnozdVVpTUFWSmVWUmQ4dmVhWWROSi1sNHhxa1A0RkhvU1JhNEkwMkE0cDFhOWNZTTItN29DRTlTaThxRFpFTDBXaEo1VC13?oc=5" target="_blank" rel="noopener">マイナポータル、30万人分の情報流出か 不正アクセス、マイナンバー9000人分 (時事通信)</a><p class="meta">Yahoo!ニュース ・ 12月25日 14:10</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMickFVX3lxTE1pRDJIaFZwZUJxNGFvaUVoTUMzbFJ6OFpqbzRjRFl5c2pVN0V1bkhDRUZ2YURyc0N5M2lYRVlPVVVlWGNUWXRCZUtVRjh0M1VyOFBHOS05aWYyR2h0ckFNbjRHX01MbXBfTXJMcVk2aDQxQQ?oc=5" target="_blank" rel="noopener">【速報】マイナポータル不正アクセス マイナンバー含む30万件漏洩か</a><p class="meta">テレ朝NEWS ・ 12月25日 14:07</p></li>
+<li><a class="title" href="https://www.watch.impress.co.jp/docs/news/2168095.html" target="_blank" rel="noopener">マイナポータルで個人情報漏えいの可能性、約30万人の住所など 一部マイナンバーも</a><p class="meta">Impress Watch ・ 12月25日 14:04</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQY2ZFXzBGSjZGcEVhRldnMXFHNWZoLU9KYkRwaDU0Z1dmZDhCTXVUUnJSUDlEVEhCaDE0emdSdkQ5SEYwb25ScktSUWtRdDRnNzc3M3VWcjQ1Rk9ZVUpJUWlNSnRraFhIN3hXU3k3V0plQW5PUm9LcHJZMUJCand2akFkWGRPN01JMU1BLVZ3?oc=5" target="_blank" rel="noopener">マイナポータルで個人情報漏えいの可能性、約30万件の住所など 一部マイナンバーも (Impress Watch)</a><p class="meta">Yahoo!ニュース ・ 12月25日 14:04</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5pam5DdWdJdWU1QkRMRWF0ckYydkoxYWFGa1JwUEFUWUxsQm9QUFUtT0hTN19yV2xlcTUyaUk0SjZxVTFVc1I1cEN3S3JyVWxZcGhwcmdCSWxBU0QxaHc?oc=5" target="_blank" rel="noopener">マイナポータルに不正アクセス、30万人分の個人情報流出か マイナンバー漏えいは9000人</a><p class="meta">新潟日報 ・ 12月25日 14:04</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBZMHkyWlkybUp6SUpiZHRpOWJWblZVRURhX0FscTJSbjNQRWkyOTFwZGlYMDF0bEg2QVFiSG9yT000YkRNQ20zalU1dUZXVl94bXAyVGx6blI0UE1nNHhvV2cyNnJfd2tTYTRn?oc=5" target="_blank" rel="noopener">マイナポータルへの不正アクセスで、約30万人の個人情報が漏えいの可能性</a><p class="meta">INTERNET Watch ・ 12月25日 14:03</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9FMWp2TUtQZVRUd2tqYWVoZWpWT1Nham5JZVQ2UzFuWUNnNFNNcy03YmV6QnVfYVpZbER0Q1RQWFUwdktDZGJxTHZZOEZPZEhsQWZPaE5TOTF6SDZEZTVCMmJORUdvWHp4TWVtR3R3MURLMVl1YU0zRGVSNC0?oc=5" target="_blank" rel="noopener">【速報】「マイナポータル」 約30万人分の個人情報漏えいの可能性 不正アクセス影響</a><p class="meta">日テレNEWS NNN ・ 12月25日 14:03</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBCV3RONWp6U1FlSDdYZE1Rd2dpN3BMT2VrWVYzRzdFMGtlRi1FTjYwY05XTlpWS2ZoN3BCZERCZHhYMHUzVmE3MGFIejhEaFhVT3NQeWIxR01PU25JUzlxaFBXSVJCQkJZSkpHSDdLbDl5TDJLbUM0VkpZSFlnVDQ?oc=5" target="_blank" rel="noopener">「マイナポータル」への不正アクセスで、３０万人分の情報が漏えいか…マイナンバーは約９０００人分（読売新聞オンライン）</a><p class="meta">Yahoo!ニュース ・ 12月25日 14:02</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPd2FtaUN4MkpJaFpZUXJHSHJYcXRYQWxacVRvT05Nbnk4LVdhQUR6ZGtMQUZzUWVwZk1kcktac3NpN3FXb0VvUU5NYzIzSHN6bmhHYVFWckkyNVRiMXdqSmQyeF96c2RXVzlRY1ZibHYwTktOQ1NqMU5lS25vR18xRHRfVkFoR3V1NmZqMzNn?oc=5" target="_blank" rel="noopener">「マイナポータル」への不正アクセスで、３０万人分の情報が漏えいか…マイナンバーは約９０００人分 (読売新聞オンライン)</a><p class="meta">Yahoo!ニュース ・ 12月25日 14:02</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9tdGFoV1RwblZkQWpJTnB5eWhLa0V5NVRxWEZXNkJnX3luWVhscVV0eXJQU280aHFKaWY0b19nS2tzMDQ3RTYwV3dlT0VrVjRkMm5lSUdnNUVpb3RzWXZ5aUtpSEVQTnhrRTBUWjBBemQ?oc=5" target="_blank" rel="noopener">「マイナポータル」への不正アクセスで、マイナンバーを含む３０万人分の情報が漏えいか</a><p class="meta">Infoseek ・ 12月25日 14:02</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607560?source=rss" target="_blank" rel="noopener">マイナポータル 30万人分漏えいか</a><p class="meta">Yahoo!ニュース IT ・ 12月25日 14:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WTWtRdWJYWHFZbl9pYS1ydEluUnJxT093dUtINTRKTXRSWF9PaVV1X2JfZTNFdkprRVJUdThnLVBvSU5IU1dPM0kwd1A1TlJFN1ZDUTJtOGQtX1gwUlc0NFh0WnZTUQ?oc=5" target="_blank" rel="noopener">【速報】デジタル庁は、マイナポータルへの不正アクセスで個人情報３０万人分が流出した可能性があると発表した</a><p class="meta">時事ドットコム ・ 12月25日 14:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQekRpb1Q0Mk5sdGFxTEk3cU12MG0zT3lrODBXbFN6VEd4QVNadExUZWo3cmNHc1h4bnpiYlFMWFhpSlB5cHZXaGw4aWpYNWFadDJFcFk3c2ZRVEpEM0tRbTZuU2xCT0o2SDVFV0FXbUEyWGs0U1FxWDZ1RzlRZGVKZmVsa1hHbk5rTmY2SWRB?oc=5" target="_blank" rel="noopener">30万人分漏洩か、マイナンバーも 「マイナポータル」不正アクセス (朝日新聞)</a><p class="meta">Yahoo!ニュース ・ 12月25日 13:51</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5fS183bHdvQ1JyZjgwZktXYno3WVhkbEV4QktPYmxwN2RoWGxvUWlEM1Z3WFlaaEVRbzZ2a1NOVDkxTkpCSEFqSU9JaVlKZk9sb18zSFZsd0JIb1pmaVVyZFh0QnRWLWM?oc=5" target="_blank" rel="noopener">30万人分漏洩か、マイナンバーも 「マイナポータル」不正アクセス [情報漏洩・個人情報流出の最新ニュース]</a><p class="meta">朝日新聞 ・ 12月25日 13:51</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBTOHRtZEdmc183SkxQQ25vMXVCWnlqcWdLODBZWmNqY2RibkFvR05Wb1BMY1N1UjBmY0NVTGRheEVBUF85Y1c3eUgtQlZfeG9YbFh0MVl5OW1qeHRXU1doVlJlbEh0Y0hhclFuYWprVE9UbFVXTVJlWjd5bE9ieTQ?oc=5" target="_blank" rel="noopener">【速報】マイナポータルから個人情報30万人分が漏えいか（テレビ朝日系（ANN））</a><p class="meta">Yahoo!ニュース ・ 12月25日 13:49</p></li>
+<li><a class="title" href="https://www.digital.go.jp/press/20261225_01" target="_blank" rel="noopener">マイナポータルを利用した電子申請システム及び法人設立等ワンストップサービスへの不正アクセスによる個人情報の漏えいの可能性について</a><p class="meta">デジタル庁 ・ 12月25日 13:47</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5NV1JSYUpTczhMQkpmb3l4R1V2TzNiTUpiVXhidlFEaEw1MEo4VjhRb3dOeGRoeEdHeWRZdVdiaXpxQm5fOUp6bFpYU25yLVd4cV9KZGFHMVVVQTZRUDcw?oc=5" target="_blank" rel="noopener">マイナポータル不正アクセス 約30万人分 情報漏えいか</a><p class="meta">NHKニュース ・ 12月25日 13:39</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xNC0xNk42dU5HUXRiSEVaN1loSG5zQTBqRlFtajBOaDE0WTl2a2I4bkhaSXRKU1dvWGxjNmhPcXVIQjdNbFN0RkZ2OTJvMFhheEp4WXBkWQ?oc=5" target="_blank" rel="noopener">「マイナポータル」も…相次ぐサイバー攻撃 11月までに6億7000万件の情報流出か エストニアでは中高生にもIT教育 背景に“国家規模の攻撃”【報道の日】</a><p class="meta">TBS NEWS DIG ・ 12月25日 12:42</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1fNlExSUhsV1FUaG9wMkRUTXdfMUZQVEdEVG9mcGZyTFpZb0RscGl5Qk9MZERBRmZScXBkaDB1SktDTG13RXF2QkhpemtLbUprWlNlT1pnZ2dtaGtNVEw1TU5vQ0JiNG5acVdzY21jMV9SeWFQTG8zNkVGSjh1YmM?oc=5" target="_blank" rel="noopener">「マイナポータル」も…相次ぐサイバー攻撃 11月までに6億7000万件の情報流出か エストニアでは中高生にもIT教育 背景に“国家規模の攻撃”【報道の日】（TBS NEWS DIG Powered by JNN）</a><p class="meta">Yahoo!ニュース ・ 12月25日 12:38</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOOHpRQlNvbDZ6SHFRMjlROWd1VzlRblYwS05VdWhSUGVnamhUTnZScElfeHV3YmZhMkhrY0ZzY1cxWnNaR1ctVTVpQTYtNWNkWUJLZzhfSXVTd00xZFFPRWVEcDV6NVFaalJxNU9wNGcwX3pmMWRHMXNzVzVpQXptVTVvenk5QQ?oc=5" target="_blank" rel="noopener">マイナポータルを利用した一部のオンライン申請サービスの一時停止について</a><p class="meta">串本町 ・ 12月25日 08:52</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5Md1lrU3dFQ0laNmpoQ3JDekJwdGRGOEw4TmJvRkNnTmV2cm5LSFo5NHI0TWJSdzN4eWRMRUNfSkZiM0p0V1FWcXZ6UF9rdXQ5eTdHeG5qdHdSZVVCazVwa004QUtlaUYtcktHNUdSSlBQcERYU3Ntdw?oc=5" target="_blank" rel="noopener">マイナポータルからの転出届について</a><p class="meta">西都市 ・ 12月24日 18:25</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9NZHJEMkNvdFJYcDA3Q0Z6dUFnQ21EWFVYbmdXWExwV1U3bTdNUV82Rzl0Y3djOXBrelNNcVl4R2hOMzJPclpKUHAzTURmc1JPVk5mSVNGdnJ5ZlA2dEJqY3EwekV6dHVEcU5hLW05b1pCZ2tkUENB?oc=5" target="_blank" rel="noopener">マイナポータルの障害について</a><p class="meta">養老町公式ホームページ ・ 12月24日 17:00</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNX2tvZ2ZCNDFxWTQ3ejdQUGlZVFRGeWNVTEhzNUJHWVhDcHI5OG1BeDFZcWpheUdYN3VvX3ZIeWIyNV9aQ3ppLTYwamhqWDN0Q0dyZElNWjRncVFtekVyVGtrVXR2d2p6OFloY2ZBZXZVUXk2VnpnTTM3WUsyUXN0aWtBZTU0SnNmZ2VsSjFfZXFfbkM1cVloWnJFS3B3eXJMVDlkNmJiOXZiNnc0Vk9Zazk0V0ZNR25ZUXhZYlRESWhhd1kzblloZVp2ajJUdlBtZC00dHBn?oc=5" target="_blank" rel="noopener">【お知らせ】マイナポータルを利用したオンライン申請の一時停止について</a><p class="meta">加美町 ・ 12月24日 11:26</p></li>
+<li><a class="title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQcHhLYXlpa3lTQy1Dd1hzaGJRMVFfMklZQkt5LUxKeXhTeVNpVjFHYUh5M2V5bElzUjY5NnVaUDBfcjlqZFlqMXlBT0I4RGF5SHB6ZVRoRTNMenZobEI5M3U1S3BIc2wwV05MdzJGcXYzWHU1UHlMbzdNbW1obndkbkRoTGEyQzhCNExDdjUwY1dxclVRQ29JUlJSYw?oc=5" target="_blank" rel="noopener">マイナポータルの障害発生について</a><p class="meta">鶴ヶ島市 ・ 12月24日 11:13</p></li>
+</ul>
+</details>
+</section>
+<section>
+<h2>主なニュース</h2>
+<ul class="list">
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607707?source=rss" target="_blank" rel="noopener">Anthropic広報が明かす AI実践術</a><p class="meta">Yahoo!ニュース IT ・ 12月26日 20:00</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607685?source=rss" target="_blank" rel="noopener">AIでは満たされぬ何か くれる場所</a><p class="meta">Yahoo!ニュース IT ・ 12月26日 17:00</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607670?source=rss" target="_blank" rel="noopener">冬休み「ドパガキ」化に注意</a><p class="meta">Yahoo!ニュース IT ・ 12月26日 15:15</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607582?source=rss" target="_blank" rel="noopener">マイナンバー 約9千人分漏えいか</a><p class="meta">Yahoo!ニュース IT ・ 12月25日 17:47</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607576?source=rss" target="_blank" rel="noopener">セカスト通販漏えい クレカ全桁も</a><p class="meta">Yahoo!ニュース IT ・ 12月25日 16:52</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607557?source=rss" target="_blank" rel="noopener">経産省がサカナAIに最大220億円</a><p class="meta">Yahoo!ニュース IT ・ 12月25日 13:42</p></li>
+<li><a class="title" href="https://news.yahoo.co.jp/pickup/6607504?source=rss" target="_blank" rel="noopener">メタのAI眼鏡 オランダで販売禁止</a><p class="meta">Yahoo!ニュース IT ・ 12月25日 08:11</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/mobile/articles/2612/26/news015.html" target="_blank" rel="noopener">[ITmedia Mobile] スマホカメラの「シャッター音」を消したいけれど、消されるのも不安かも――2026年を振り返る（6月編）</a><p class="summary">日本で販売されるほぼ全てのスマートフォンは、カメラ撮影時に必ずシャッター音が鳴るように設定されています。実はこれ、世界的に珍しいことなんですよ……。</p><p class="meta">ITmedia ・ 12月26日 19:06</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/news/article/2612/24/2000004337/" target="_blank" rel="noopener">[ITmedia News] 手作り感満載の「除草ロボ」に、なぜ熱視線？ きっかけは田んぼのストレス 発案者に聞いた苦悩の道のり</a><p class="summary">炎天下の草取りを減らしたい。そんな思いから仲間と自作した水田除草ロボット「ミズニゴール」が農林水産大臣賞を受賞した。市販ラジコンでの試作から、モーターの故障を経て自動走行型に至るまでを発案者に聞いた。</p><p class="meta">ITmedia ・ 12月26日 16:22</p></li>
+<li><a class="title" href="https://www.itmedia.co.jp/mobile/articles/2612/26/news014.html" target="_blank" rel="noopener">[ITmedia Mobile] ワークマンがTVアニメ版「薬屋のひとりごと」とのコラボウォレットショルダーを発売</a><p class="summary">ワークマンが、TVアニメ版「薬屋のひとりごと」とのコラボレーションでウォレットショルダーの新作を発売しました。このニュースに触れた私は「権利関係の整理がきちんとできているんだな」と思ってしまった次第です。</p><p class="meta">ITmedia ・ 12月26日 14:00</p></li>
+</ul>
+</section>
+<section>
+<h2>公式ブログ</h2>
+<ul class="list">
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fcompany-news%2Finside-google%2Faround-the-globe%2Fgoogle-asia%2Fjapan-creative-community-ai-responsible-2026%2F" target="_blank" rel="noopener">日本のクリエイティブ コミュニティと連携して責任を持って AI を構築する方法</a><p class="summary">「The Beyond Series — The Next Canvas」と書かれたバックライト付きの白い背景の前に、Google の「G」ロゴがエンボス加工され、緑の鉢植えが置かれた木製の机。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月23日 11:00 ・ <a href="https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgoogle-deepmind%2Fgemini-post-training-qa-melvin-johnson%2F" target="_blank" rel="noopener">ジェミニをフロンティアに戻す方法</a><p class="summary">濃い青色の星雲を背景に、ヘリウムやネオンなどのジェミニ モデル カードに囲まれて微笑むメルビン ジョンソンのポートレート。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月23日 04:20 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Finfrastructure-and-cloud%2Fgoogle-cloud%2Fgm-onstar-gemini-cadillac-lyriq%2F" target="_blank" rel="noopener">GM は、Google Cloud と Gemini を使用して新しい車載 OnStar アシスタントを開発中</a><p class="summary">GM は、よりスマートでコンテキストを認識した車両制御を強化するために、Google Cloud と Gemini を使用して新しい OnStar AI アシスタントを構築しています。その方法を調べてください。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月23日 01:00 ・ <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgoogle-deepmind%2Fsecurity-oversight-ai-agents%2F" target="_blank" rel="noopener">AI エージェントにリアルタイムのセキュリティ監視をもたらす</a><p class="summary">Google DeepMind は、Gemini でのプロンプト インジェクションを 3 倍近く削減するセキュリティ監視エージェントを構築しました。詳細については投稿全文をお読みください。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月22日 23:30 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fproducts%2Fmarketingplatform%2Fanalytics%2Fgoogle-trends-ask-advisor%2F" target="_blank" rel="noopener">Ask Advisor の Google トレンドにより、スポット市場はより迅速に変化します。</a><p class="summary">Google Analytics の Ask Advisor の Google トレンドを使用して市場の変化を特定し、検索インタレストの指標を分析します。新機能をご覧ください。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月22日 02:00 ・ <a href="https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fai%2Fgoogle-ai-tips-2026%2F" target="_blank" rel="noopener">2026 年に最も役立つヒントとヒント 70 件</a><p class="summary">2026 年の総括バナーのアニメーションは、日常の 3D オブジェクトのマッチングに加えて、9 つのトピックにわたる「ヒント」の見出しを循環させます。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月22日 01:00 ・ <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fai%2F2026-google-year-in-review%2F" target="_blank" rel="noopener">Google の 2026 年を振り返る: エージェント時代の研究のブレークスルー</a><p class="summary">キッチンのロボット、ハチドリ、ジェミニ ネオンとジェマ 4 のタイルなど、2026 年の研究ビジュアルのコラージュ。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月19日 01:00 ・ <a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fintroducing-gemini-helium%2F" target="_blank" rel="noopener">ジェミニヘリウムのご紹介</a><p class="summary">Gemini Helium と書かれたヒーロー画像</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月19日 01:00 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgoogle-research%2Fgreen-light-ask-a-scientist-video%2F" target="_blank" rel="noopener">ここでは、都市が信号機の時間を計って排出量を削減するのを支援する方法をご紹介します。</a><p class="summary">「科学者に聞く」ビデオ シリーズの新しいエピソードで、Google Research ソフトウェア エンジニアのシャイ フェルスター氏が、グリーン ライト イニシアチブが都市の計画のタイミングをどのように支援するかについて説明しています。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fcompany-news%2Foutreach-and-initiatives%2Fgoogle-org%2Fwellstar-small-talk-georgia-literacy%2F" target="_blank" rel="noopener">Google.org はジョージア州の小児の読み書き能力をサポートしています。</a><p class="summary">Google.org は、Wellstar の Small TALK 小児識字プログラムをジョージア州全土に拡大するために 200 万ドルを助成しています。この資金が家族にどのように役立つかをご覧ください。</p><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/wellstar-small-talk-georgia-literacy/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+</ul>
+</section>
+<section>
+<h2>そのほか</h2>
+<ul class="list compact">
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgoogle-research%2Fgreen-light-traffic-reduction%2F" target="_blank" rel="noopener">ストップアンドゴーを抑制するプロジェクトの内部</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fproducts-and-platforms%2Fplatforms%2Fgoogle-play%2F2026-wrapped%2F" target="_blank" rel="noopener">Google Play は、2026 年にリーチ、構築、成長するためのより多くの方法を導入しました。</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fcompany-news%2Foutreach-and-initiatives%2Fgoogle-org%2Fresearch-activation-fund%2F" target="_blank" rel="noopener">AIが生成したアイデアを科学者が検証するのを支援する新しい基金</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fproducts-and-platforms%2Fproducts%2Fsearch%2Fgoogle-finance-ios-app%2F" target="_blank" rel="noopener">iOS 上の新しい Google Finance アプリを試して、リアルタイムの市場データと即時の分析情報を入手してください。</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/products-and-platforms/products/search/google-finance-ios-app/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fhealth%2Fembeddinggemma-biomed%2F" target="_blank" rel="noopener">生物医学向け EmbeddingGemma の紹介</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月18日 02:00 ・ <a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fai%2Fai-creativity-artists-lessons-2026%2F" target="_blank" rel="noopener">2026 年のクリエイティブ ツールについてアーティストが教えてくれたこと</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月17日 23:00 ・ <a href="https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgemini-models%2Fgemini-live-duplex-1%2F" target="_blank" rel="noopener">Gemini Live 1 と Gemini Live Duplex 1 で自然な会話の最前線を開拓</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月17日 05:00 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Fproducts%2Fads-commerce%2Fads-decoded-podcast-lead-gen%2F" target="_blank" rel="noopener">Google 広告キャンペーンで見込み客の量と見込み客の質のバランスを保ちます。</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月17日 05:00 ・ <a href="https://blog.google/products/ads-commerce/ads-decoded-podcast-lead-gen/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fmodels-and-research%2Fgoogle-research%2Fgoogle-earth-ai-outbreak-resilience%2F" target="_blank" rel="noopener">私たちがアウトブレイク レジリエンスでコミュニティや公衆衛生チームをどのように支援しているかは次のとおりです。</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月17日 03:00 ・ <a href="https://blog.google/innovation-and-ai/models-and-research/google-research/google-earth-ai-outbreak-resilience/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblog.google%2Finnovation-and-ai%2Fproducts%2Fgemini-notebook%2Fimmersive-audio-overviews-gemini-notebook%2F" target="_blank" rel="noopener">Gemini Notebook のイマーシブ オーディオ概要を使用して、学習をより魅力的にしましょう。</a><p class="meta"><span class="tag">英語記事を翻訳</span>Google公式ブログ ・ 12月17日 02:00 ・ <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F12%2F08%2Fai-safety-cant-wait%2F" target="_blank" rel="noopener">AI の安全性は待ってはくれません - 国民を守るために今すぐ大胆な行動が必要です</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 12月8日 21:00 ・ <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F11%2F17%2Fignite-2026-building-the-frontier-ecosystem%2F" target="_blank" rel="noopener">Ignite 2026: フロンティアエコシステムの構築</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 11月18日 03:36 ・ <a href="https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F11%2F12%2Ffrom-ai-ambition-to-business-impact%2F" target="_blank" rel="noopener">AI の野心からビジネスへの影響まで</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 11月13日 02:00 ・ <a href="https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F11%2F12%2Fscaling-ai-value-without-losing-control-lessons-from-frontier-firms%2F" target="_blank" rel="noopener">コントロールを失うことなく AI の価値を拡大する: フロンティア企業からの教訓</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 11月13日 01:00 ・ <a href="https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F28%2Fintroducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work%2F" target="_blank" rel="noopener">Microsoft Copilot ハーネスの紹介: 真のマルチモデル エージェント作業の可能性を解き放つ</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月29日 01:51 ・ <a href="https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F27%2Fthe-platform-approach-to-becoming-frontier%2F" target="_blank" rel="noopener">フロンティアになるためのプラットフォームアプローチ</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月28日 01:01 ・ <a href="https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F26%2Fintroducing-a-voluntary-exit-offer%2F" target="_blank" rel="noopener">自主退職オファーの導入</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月27日 00:33 ・ <a href="https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F20%2Fadvancing-digital-sovereignty-with-greater-control-and-choice%2F" target="_blank" rel="noopener">より優れた制御と選択肢によるデジタル主権の推進</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月20日 17:20 ・ <a href="https://blogs.microsoft.com/blog/2026/10/20/advancing-digital-sovereignty-with-greater-control-and-choice/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F19%2Fsecuring-the-agentic-insider%2F" target="_blank" rel="noopener">エージェント内部関係者の確保</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月19日 22:00 ・ <a href="https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+<li><a class="title" href="https://translate.google.com/translate?sl=auto&amp;tl=ja&amp;u=https%3A%2F%2Fblogs.microsoft.com%2Fblog%2F2026%2F10%2F12%2Fmicrosoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments%2F" target="_blank" rel="noopener">Microsoft、Azure Maia システムをマルチギガワット展開に拡張</a><p class="meta"><span class="tag">英語記事を翻訳</span>Microsoft公式ブログ ・ 10月12日 22:01 ・ <a href="https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/" target="_blank" rel="noopener">原文（英語）</a></p></li>
+</ul>
+</section>
+<p class="note">今回取得できなかった情報源: ZDNet Japan</p>
 </div>
 </body>
 </html>
