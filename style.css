@@ -1,0 +1,40 @@
+:root {
+  --bg: #f7f6f3;
+  --paper: #ffffff;
+  --ink: #23262b;
+  --sub: #6b6f76;
+  --line: #e3e0d9;
+  --accent: #2c3e55;
+  --topic: #7a3b32;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+h1, h2 { font-family: "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", serif; font-weight: 600; }
+header { border-bottom: 2px solid var(--accent); padding-bottom: 12px; }
+h1 { margin: 0; font-size: 24px; letter-spacing: .04em; }
+.updated { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+h2 { margin: 40px 0 8px; font-size: 17px; letter-spacing: .06em; color: var(--accent); }
+.list { list-style: none; margin: 0; padding: 0 16px; background: var(--paper); border: 1px solid var(--line); }
+.list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.title { font-size: 15px; font-weight: 600; }
+.summary { margin: 4px 0 0; font-size: 13px; color: #45484e; }
+.meta { margin: 4px 0 0; font-size: 11px; color: var(--sub); }
+.meta a { color: var(--sub); text-decoration: underline; }
+.tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; }
+.topic h2 { color: var(--topic); }
+.topic .list { border-top: 3px solid var(--topic); }
+details summary { cursor: pointer; margin: 10px 0; font-size: 13px; color: var(--sub); }
+.compact li { padding: 10px 0; }
+.compact .title { font-weight: 400; font-size: 14px; }
+.note { margin-top: 24px; font-size: 12px; color: var(--sub); }

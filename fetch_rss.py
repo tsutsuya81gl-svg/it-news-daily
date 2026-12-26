@@ -1,81 +1,223 @@
-import feedparser
+import calendar
+import html
 import json
+import re
+import time
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
-from datetime import datetime
-from time import mktime
+from urllib.parse import quote
+
+import feedparser
 from googletrans import Translator
 
 translator = Translator()
+JST = timezone(timedelta(hours=9))
+
+# 重要トピック: ここに言葉を足すと拾う対象が増える
+TOPIC_KEYWORDS = ["マイナポータル", "マイナアプリ"]
+TOPIC_DAYS = 3       # 何日前までの記事を拾うか
+TOPIC_VISIBLE = 8    # これより多い分は折りたたむ
+RETRY_WAIT = 20      # 回数制限（429）で断られたときに待つ秒数
+DIGITAL_AGENCY = {"name": "デジタル庁", "url": "https://www.digital.go.jp/rss/news.xml"}
+
+# 画面に出す情報源の名前
+SOURCE_LABELS = {
+    "Google Official Blog": "Google公式ブログ",
+    "Microsoft Blog": "Microsoft公式ブログ",
+    "Yahooニュース IT": "Yahoo!ニュース IT",
+}
+
 
 def similar(a, b):
     return SequenceMatcher(None, a, b).ratio()
+
+
+def has_japanese(text):
+    return re.search(r"[ぁ-んァ-ヶ一-龥]", text) is not None
+
+
+def plain_text(raw):
+    # HTMLタグを取り除く（途中で切れたタグも含む）
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    text = re.sub(r"<[^>]*(>|$)", " ", text)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def shorten(text, length=120):
+    return text if len(text) <= length else text[:length] + "…"
+
+
+def lead_text(entry):
+    """記事の冒頭の段落を返す（公式ブログの概要は画像の説明だけのことがあるため）"""
+    content = entry["content"][0]["value"] if entry.get("content") else ""
+    summary = entry.get("summary") or entry.get("description") or ""
+    for raw in (content, summary):
+        for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", raw, flags=re.S | re.I):
+            text = plain_text(paragraph)
+            if len(text) >= 40:
+                return text
+    return plain_text(summary or content)
+
+
+def entry_time(entry):
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return None
+    return datetime.fromtimestamp(calendar.timegm(parsed), JST)
+
+
+failed = []
+
+
+def read_feed(name, url):
+    try:
+        feed = feedparser.parse(url)
+        if feed.get("status") == 429:
+            time.sleep(RETRY_WAIT)
+            feed = feedparser.parse(url)
+    except Exception as e:
+        print(f"取得失敗 {name}: {e}")
+        failed.append(name)
+        return []
+    if not feed.entries and (feed.get("bozo") or feed.get("status", 200) >= 400):
+        print(f"取得失敗 {name}: {feed.get('status')} {feed.get('bozo_exception')}")
+        failed.append(name)
+    return feed.entries
+
+
+def make_item(entry, src, from_search=False):
+    title = plain_text(entry.get("title", ""))
+    source = src["name"]
+    if src.get("translate", False):
+        summary = lead_text(entry)
+    else:
+        summary = entry.get("summary") or entry.get("description") or ""
+        if not summary and entry.get("content"):
+            summary = entry["content"][0]["value"]
+        summary = plain_text(summary)
+
+    if from_search:
+        # Googleニュースの見出しは「見出し - 媒体名」。概要は見出しの繰り返しなので出さない
+        publisher = (entry.get("source") or {}).get("title", "")
+        if publisher:
+            source = publisher
+            title = title.removesuffix(f" - {publisher}")
+        summary = ""
+
+    return {
+        "title": title,
+        "link": entry.get("link", ""),
+        "summary": summary,
+        "time": entry_time(entry),
+        "source": source,
+        "priority": src.get("priority", 0),
+        "kind": src.get("type", ""),
+        "translate": src.get("translate", False),
+    }
+
+
+def mentions_topic(item):
+    return any(word in item["title"] + item["summary"] for word in TOPIC_KEYWORDS)
+
+
+def is_recent(item):
+    return item["time"] is None or datetime.now(JST) - item["time"] <= timedelta(days=TOPIC_DAYS)
+
+
+def localize(item):
+    """英語の記事は見出しと概要を日本語にする"""
+    title = item["title"]
+    english = not has_japanese(title)
+    if not (english or item["translate"]):
+        return item
+    summary = item["summary"][:400]
+    try:
+        if english:
+            title = translator.translate(title, dest="ja").text
+        if summary and not has_japanese(summary):
+            summary = translator.translate(summary, dest="ja").text
+    except Exception as e:
+        print(f"翻訳失敗 {item['link']}: {e}")
+    return dict(item, title=title, summary=summary, english=english,
+                translation_failed=english and not has_japanese(title))
+
+
+def render_item(item, with_summary=True):
+    link = item["link"] if item["link"].startswith(("http://", "https://")) else "#"
+    url = html.escape(link)
+    meta = [html.escape(SOURCE_LABELS.get(item["source"], item["source"]))]
+    if item["time"]:
+        t = item["time"]
+        meta.append(f"{t.month}月{t.day}日 {t:%H:%M}")
+    meta = " ・ ".join(meta)
+
+    if item.get("english"):
+        # 見出しは日本語に翻訳したページへ、原文も残す
+        ja_url = html.escape("https://translate.google.com/translate?sl=auto&tl=ja&u=" + quote(link, safe=""))
+        tag = "英語記事（翻訳できませんでした）" if item["translation_failed"] else "英語記事を翻訳"
+        meta = f'<span class="tag">{tag}</span>{meta} ・ <a href="{url}" target="_blank" rel="noopener">原文（英語）</a>'
+        url = ja_url
+
+    out = f'<li><a class="title" href="{url}" target="_blank" rel="noopener">{html.escape(item["title"])}</a>'
+    summary = item["summary"]
+    # 見出しの繰り返しだけの概要は出さない
+    if with_summary and summary and summary.rstrip("。") != item["title"].rstrip("。"):
+        out += f'<p class="summary">{html.escape(shorten(summary))}</p>'
+    return out + f'<p class="meta">{meta}</p></li>\n'
+
+
+def render_list(items, with_summary=True, css="list"):
+    body = "".join(render_item(localize(i), with_summary) for i in items)
+    return f'<ul class="{css}">\n{body}</ul>\n'
+
 
 # RSS一覧読み込み
 with open("rss_list.json", "r", encoding="utf-8") as f:
     rss_sources = json.load(f)["sources"]
 
 items = []
+topic_candidates = []
+
+# 重要トピック専用の取得（デジタル庁とGoogleニュース検索）
+for entry in read_feed(DIGITAL_AGENCY["name"], DIGITAL_AGENCY["url"]):
+    item = make_item(entry, DIGITAL_AGENCY)
+    if mentions_topic(item):
+        topic_candidates.append(item)
 
 # RSS取得
 for src in rss_sources:
-    feed = feedparser.parse(src["url"])
-    for entry in feed.entries:
-        title = entry.title
-        link = entry.link
+    for entry in read_feed(src["name"], src["url"]):
+        item = make_item(entry, src)
+        items.append(item)
+        if mentions_topic(item):
+            topic_candidates.append(item)
 
-        # ▼▼▼ ここから置き換え ▼▼▼
+# 回数制限を避けるため、言葉はまとめて1回で検索する
+name = "Googleニュース"
+words = " OR ".join(f'"{word}"' for word in TOPIC_KEYWORDS)
+query = quote(f"{words} when:{TOPIC_DAYS}d")
+url = f"https://news.google.com/rss/search?q={query}&hl=ja&gl=JP&ceid=JP:ja"
+for entry in read_feed(name, url):
+    topic_candidates.append(make_item(entry, {"name": name}, from_search=True))
 
-        # 概要の取得（fallback付き）
-        summary = ""
+# 重要トピックは言い回しが似ていても残し、同じ見出し・同じURLだけをまとめる
+topics = []
+topic_titles = set()
+topic_links = set()
+for item in topic_candidates:
+    if not is_recent(item) or item["title"] in topic_titles or item["link"] in topic_links:
+        continue
+    topics.append(item)
+    topic_titles.add(item["title"])
+    topic_links.add(item["link"])
+oldest = datetime.min.replace(tzinfo=JST)
+topics.sort(key=lambda x: x["time"] or oldest, reverse=True)
 
-        if hasattr(entry, "summary"):
-            summary = entry.summary
-        elif hasattr(entry, "description"):
-            summary = entry.description
-        elif "content" in entry and len(entry.content) > 0:
-            summary = entry.content[0].value
-        else:
-            parts = entry.title.replace("．", "。").split("。")
-            summary = "。".join(parts[:2]) + "。"
-
-        summary = summary.replace("\n", " ").replace("<br>", " ")
-        if len(summary) > 120:
-            summary = summary[:120] + "…"
-
-        # ▲▲▲ ここまで置き換え ▲▲▲
-
-        published = getattr(entry, "published", "")
-        published_parsed = getattr(entry, "published_parsed", None)
-
-        # 日付変換
-        if published_parsed:
-            published_dt = datetime.fromtimestamp(mktime(published_parsed))
-        else:
-            published_dt = datetime.now()
-
-        # 翻訳（公式ブログのみ）
-        if src.get("translate", False):
-            try:
-                title = translator.translate(title, dest="ja").text
-                if summary:
-                    summary = translator.translate(summary, dest="ja").text
-            except Exception:
-                pass
-
-        items.append({
-            "title": title,
-            "link": link,
-            "summary": summary,
-            "published": published,
-            "published_dt": published_dt,
-            "source": src["name"],
-            "priority": src["priority"],
-            "kind": src["type"]
-        })
-
-# 重複排除
+# 重複排除（重要トピックに載せた記事は下の一覧から外す）
 filtered = []
 for item in items:
+    if item["title"] in topic_titles or item["link"] in topic_links:
+        continue
     is_duplicate = False
     for f in filtered:
         if similar(item["title"], f["title"]) > 0.7:
@@ -88,7 +230,8 @@ for item in items:
         filtered.append(item)
 
 # ソート
-filtered.sort(key=lambda x: (x["priority"], x["published_dt"]), reverse=True)
+now = datetime.now(JST)
+filtered.sort(key=lambda x: (x["priority"], x["time"] or now), reverse=True)
 
 # カテゴリ分割
 news_items = [i for i in filtered if i["kind"] == "news"]
@@ -102,171 +245,47 @@ top_official = official_items[:10]
 top_keys = {(i["title"], i["link"]) for i in top_news + top_official}
 other_items = [i for i in filtered if (i["title"], i["link"]) not in top_keys][:20]
 
-# HTML生成
-html = f"""
-<!DOCTYPE html>
+# HTML生成（見た目は style.css）
+with open("style.css", "r", encoding="utf-8") as f:
+    style = f.read()
+
+updated = f"{now.year}年{now.month}月{now.day}日 {now:%H:%M} 更新"
+page = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>IT News Daily</title>
+<title>ITニュース</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body {{
-  margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
-  background-color: #f5f5f5;
-}}
-
-.header {{
-  background-color: #2f6fbd;
-  color: #fff;
-  padding: 12px 16px;
-  font-size: 20px;
-  font-weight: bold;
-}}
-
-.container {{
-  max-width: 960px;
-  margin: 16px auto;
-  padding: 16px;
-}}
-
-.section-title {{
-  font-size: 18px;
-  font-weight: bold;
-  margin: 16px 0 8px;
-  border-left: 4px solid #2f6fbd;
-  padding-left: 8px;
-}}
-
-.card {{
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}}
-
-.card-official {{
-  border: 1px solid #2f6fbd;
-}}
-
-.card ul {{
-  margin: 0;
-  padding-left: 18px;
-}}
-
-.card li {{
-  margin-bottom: 4px;
-  font-size: 14px;
-}}
-
-.card a {{
-  text-decoration: none;
-  color: #1a0dab;
-  font-weight: bold;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}}
-
-.card a:hover {{
-  text-decoration: underline;
-}}
-
-.meta {{
-  font-size: 12px;
-  color: #777;
-}}
-
-.sub-list {{
-  list-style: none;
-  padding-left: 0;
-}}
-
-.sub-list li {{
-  padding: 6px 0;
-  border-bottom: 1px dotted #ccc;
-  font-size: 14px;
-}}
-
-.sub-list a {{
-  text-decoration: none;
-  color: #1a0dab;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}}
-
-.sub-meta {{
-  font-size: 11px;
-  color: #777;
-}}
-</style>
+{style}</style>
 </head>
 <body>
-
-<div class="header">IT News Daily</div>
-
-<div class="container">
-
-<div class="section-title">ニュース TOP10</div>
+<div class="wrap">
+<header>
+<h1>ITニュース</h1>
+<p class="updated">{updated}</p>
+</header>
+<section class="topic">
+<h2>重要トピック｜マイナポータル・マイナアプリ</h2>
 """
 
-# ニュース TOP10
-for item in top_news:
-    html += f"""
-<div class="card">
-  <ul>
-    <li><a href="{item['link']}" target="_blank">{item['title']}</a></li>
-    <li>{item['summary']}</li>
-    <li class="meta">{item['source']} / {item['published']}</li>
-  </ul>
-</div>
-"""
+if topics:
+    page += render_list(topics[:TOPIC_VISIBLE])
+    rest = topics[TOPIC_VISIBLE:]
+    if rest:
+        page += f"<details><summary>ほか{len(rest)}件を表示</summary>\n{render_list(rest, with_summary=False, css='list compact')}</details>\n"
+else:
+    page += '<p class="note">直近の新しいニュースは見つかりませんでした。</p>\n'
+page += "</section>\n"
 
-# 公式 TOP10
-html += """
-<div class="section-title">公式ドキュメント・ブログ TOP10</div>
-"""
+page += "<section>\n<h2>主なニュース</h2>\n" + render_list(top_news) + "</section>\n"
+page += "<section>\n<h2>公式ブログ</h2>\n" + render_list(top_official) + "</section>\n"
+page += "<section>\n<h2>そのほか</h2>\n" + render_list(other_items, with_summary=False, css="list compact") + "</section>\n"
 
-for item in top_official:
-    html += f"""
-<div class="card card-official">
-  <ul>
-    <li><a href="{item['link']}" target="_blank">{item['title']}</a></li>
-    <li>{item['summary']}</li>
-    <li class="meta">{item['source']} / {item['published']}</li>
-  </ul>
-</div>
-"""
+if failed:
+    page += f'<p class="note">今回取得できなかった情報源: {html.escape("、".join(failed))}</p>\n'
 
-# その他20件
-html += """
-<div class="section-title">その他のニュース（20件）</div>
-<ul class="sub-list">
-"""
-
-for item in other_items:
-    html += f"""
-  <li>
-    <a href="{item['link']}" target="_blank">{item['title']}</a>
-    <span class="sub-meta"> / {item['source']}</span>
-  </li>
-"""
-
-html += """
-</ul>
-</div>
-</body>
-</html>
-"""
+page += "</div>\n</body>\n</html>\n"
 
 with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html)
+    f.write(page)
