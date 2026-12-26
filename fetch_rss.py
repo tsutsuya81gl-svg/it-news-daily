@@ -290,7 +290,7 @@ page = f"""<!DOCTYPE html>
 <div class="wrap">
 <header>
 <h1>ITニュース</h1>
-<p class="updated">{updated}</p>
+<p class="updated">{updated} ・ <a href="topics.html">iDeCoプラス・日本版DBSのニュース</a></p>
 </header>
 <section class="topic">
 <h2>重要トピック｜マイナポータル・マイナアプリ</h2>
