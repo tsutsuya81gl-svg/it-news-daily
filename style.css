@@ -31,6 +31,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .summary { margin: 4px 0 0; font-size: 13px; color: #45484e; }
 .meta { margin: 4px 0 0; font-size: 11px; color: var(--sub); }
 .meta a { color: var(--sub); text-decoration: underline; }
+.updated a { color: var(--accent); text-decoration: underline; }
 .tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; }
 .topic h2 { color: var(--topic); }
 .topic .list { border-top: 3px solid var(--topic); }
